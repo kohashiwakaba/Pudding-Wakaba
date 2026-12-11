@@ -1,10 +1,9 @@
---[[ 
+--[[
 	Broken Toolbox (망가진 잡동사니 상자) - 패시브
-	뒤집힌 리라로 비스트 처치
 	1초마다 픽업 드랍, 방 안에 픽업이 15개 이상 있으면 모든 픽업이 증발 및 폭발
  ]]
 
-local isc = require("wakaba_src.libs.isaacscript-common")
+local isc = _wakaba.isc
 
 ---@param entity Entity
 ---@param isRira boolean
@@ -32,7 +31,7 @@ function wakaba:Update_BrokenToolbox()
 				ToolboxExplode(player, true)
 			end ]]
 			for _, pickup in ipairs(pickups) do
-				if pickup.Variant ~= PickupVariant.PICKUP_BIGCHEST 
+				if pickup.Variant ~= PickupVariant.PICKUP_BIGCHEST
 				and pickup.Variant ~= PickupVariant.PICKUP_TROPHY then
 					ToolboxExplode(pickup, false)
 					pickup:Remove()
@@ -63,7 +62,7 @@ function wakaba:RoomClear_BrokenToolbox()
 		end
 		local pickups = isc:getEntities(EntityType.ENTITY_PICKUP)
 		for _, pickup in ipairs(pickups) do
-			if pickup.Variant ~= PickupVariant.PICKUP_BIGCHEST 
+			if pickup.Variant ~= PickupVariant.PICKUP_BIGCHEST
 			and pickup.Variant ~= PickupVariant.PICKUP_TROPHY then
 				ToolboxExplode(pickup, false)
 				pickup:Remove()
